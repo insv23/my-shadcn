@@ -20,6 +20,7 @@ import {
 	SidebarMenuItem,
 	useSidebar,
 } from "@/components/ui/sidebar"
+import { SmartLink } from "@/components/ui/smart-link"
 
 // 可复用的用户头像组件
 export function UserAvatar({
@@ -81,13 +82,13 @@ export function NavUser({
 						asChild
 						className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
 					>
-						<a href="/login">
+						<SmartLink to="/login">
 							<UserAvatar user={{ name: "", email: "" }} className="h-8 w-8 rounded-lg" />
 							<div className="flex flex-1 items-center text-left text-sm">
 								<span className="truncate font-medium">请登录</span>
 							</div>
 							<ChevronsUpDown className="ml-auto size-4" />
-						</a>
+						</SmartLink>
 					</SidebarMenuButton>
 				</SidebarMenuItem>
 			</SidebarMenu>

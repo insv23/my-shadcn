@@ -1,7 +1,7 @@
 "use client"
 
-import { Command } from "lucide-react"
 import type * as React from "react"
+
 import {
 	Sidebar,
 	SidebarContent,
@@ -13,6 +13,7 @@ import {
 	SidebarTrigger,
 	useSidebar,
 } from "@/components/ui/sidebar"
+import { SmartLink } from "@/components/ui/smart-link"
 import { useAuth } from "@/lib/auth"
 import { NavAuxiliary } from "./nav-auxiliary"
 import { NavPrimary } from "./nav-primary"
@@ -23,6 +24,8 @@ import { navigationData } from "./navigation-config"
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 	const { open, isMobile } = useSidebar()
 	const { user } = useAuth()
+	const { appInfo } = navigationData
+	const AppIcon = appInfo.icon
 
 	return (
 		<Sidebar variant="inset" {...props}>
@@ -31,15 +34,15 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 					<SidebarMenu className="flex-1">
 						<SidebarMenuItem>
 							<SidebarMenuButton size="lg" asChild>
-								<a href="/">
+								<SmartLink to={appInfo.url}>
 									<div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
-										<Command className="size-4" />
+										<AppIcon className="size-4" />
 									</div>
 									<div className="grid flex-1 text-left text-sm leading-tight">
-										<span className="truncate font-medium">组件展示平台</span>
-										<span className="truncate text-xs">专业版</span>
+										<span className="truncate font-medium">{appInfo.name}</span>
+										<span className="truncate text-xs">{appInfo.version}</span>
 									</div>
-								</a>
+								</SmartLink>
 							</SidebarMenuButton>
 						</SidebarMenuItem>
 					</SidebarMenu>

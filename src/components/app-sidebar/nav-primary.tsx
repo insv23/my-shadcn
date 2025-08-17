@@ -1,7 +1,6 @@
 "use client"
 
 import { ChevronRight, type LucideIcon } from "lucide-react"
-import { NavLink } from "react-router-dom"
 
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import {
@@ -15,6 +14,7 @@ import {
 	SidebarMenuSubButton,
 	SidebarMenuSubItem,
 } from "@/components/ui/sidebar"
+import { SmartLink } from "@/components/ui/smart-link"
 
 export function NavPrimary({
 	items,
@@ -41,10 +41,10 @@ export function NavPrimary({
 								// 有子菜单的情况
 								<>
 									<SidebarMenuButton asChild tooltip={item.title}>
-										<a href={item.url}>
+										<SmartLink to={item.url}>
 											<item.icon />
 											<span>{item.title}</span>
-										</a>
+										</SmartLink>
 									</SidebarMenuButton>
 									<CollapsibleTrigger asChild>
 										<SidebarMenuAction className="data-[state=open]:rotate-90">
@@ -56,13 +56,16 @@ export function NavPrimary({
 										<SidebarMenuSub>
 											{item.items?.map((subItem) => (
 												<SidebarMenuSubItem key={subItem.title}>
-													<NavLink to={subItem.url}>
-														{({ isActive }) => (
-															<SidebarMenuSubButton isActive={isActive}>
-																<span>{subItem.title}</span>
-															</SidebarMenuSubButton>
-														)}
-													</NavLink>
+													<SidebarMenuSubButton asChild>
+														<SmartLink
+															to={subItem.url}
+															className={({ isActive }) =>
+																isActive ? "bg-sidebar-accent text-sidebar-accent-foreground" : ""
+															}
+														>
+															<span>{subItem.title}</span>
+														</SmartLink>
+													</SidebarMenuSubButton>
 												</SidebarMenuSubItem>
 											))}
 										</SidebarMenuSub>
@@ -70,14 +73,17 @@ export function NavPrimary({
 								</>
 							) : (
 								// 无子菜单的情况
-								<NavLink to={item.url}>
-									{({ isActive }) => (
-										<SidebarMenuButton isActive={isActive} tooltip={item.title}>
-											<item.icon />
-											<span>{item.title}</span>
-										</SidebarMenuButton>
-									)}
-								</NavLink>
+								<SidebarMenuButton asChild tooltip={item.title}>
+									<SmartLink
+										to={item.url}
+										className={({ isActive }) =>
+											isActive ? "bg-sidebar-accent text-sidebar-accent-foreground font-medium" : ""
+										}
+									>
+										<item.icon />
+										<span>{item.title}</span>
+									</SmartLink>
+								</SidebarMenuButton>
 							)}
 						</SidebarMenuItem>
 					</Collapsible>

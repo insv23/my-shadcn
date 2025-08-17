@@ -1,7 +1,6 @@
 "use client"
 
 import { Folder, type LucideIcon, MoreHorizontal, Share, Trash2 } from "lucide-react"
-import { NavLink } from "react-router-dom"
 
 import {
 	DropdownMenu,
@@ -19,6 +18,7 @@ import {
 	SidebarMenuItem,
 	useSidebar,
 } from "@/components/ui/sidebar"
+import { SmartLink } from "@/components/ui/smart-link"
 
 export function NavQuickAccess({
 	items,
@@ -37,14 +37,17 @@ export function NavQuickAccess({
 			<SidebarMenu>
 				{items.map((item) => (
 					<SidebarMenuItem key={item.name}>
-						<NavLink to={item.url}>
-							{({ isActive }) => (
-								<SidebarMenuButton isActive={isActive}>
-									<item.icon />
-									<span>{item.name}</span>
-								</SidebarMenuButton>
-							)}
-						</NavLink>
+						<SidebarMenuButton asChild>
+							<SmartLink
+								to={item.url}
+								className={({ isActive }) =>
+									isActive ? "bg-sidebar-accent text-sidebar-accent-foreground font-medium" : ""
+								}
+							>
+								<item.icon />
+								<span>{item.name}</span>
+							</SmartLink>
+						</SidebarMenuButton>
 						<DropdownMenu>
 							<DropdownMenuTrigger asChild>
 								<SidebarMenuAction showOnHover>

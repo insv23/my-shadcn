@@ -8,6 +8,7 @@ import {
 	SidebarMenuButton,
 	SidebarMenuItem,
 } from "@/components/ui/sidebar"
+import { SmartLink } from "@/components/ui/smart-link"
 
 export function NavAuxiliary({
 	items,
@@ -26,10 +27,10 @@ export function NavAuxiliary({
 					{items.map((item) => (
 						<SidebarMenuItem key={item.title}>
 							<SidebarMenuButton asChild size="sm">
-								<a href={item.url} target={item.url.startsWith("http") ? "_blank" : undefined}>
+								<SmartLink to={item.url}>
 									<item.icon />
 									<span>{item.title}</span>
-								</a>
+								</SmartLink>
 							</SidebarMenuButton>
 						</SidebarMenuItem>
 					))}

@@ -1,5 +1,6 @@
 import {
 	Building,
+	Command,
 	Database,
 	FileText,
 	LayoutDashboard,
@@ -45,8 +46,23 @@ export interface UserData {
 	avatar: string
 }
 
+// 应用信息类型
+export interface AppInfo {
+	name: string
+	version: string
+	icon: LucideIcon
+	url: string
+}
+
 // 导航数据配置
 export const navigationData = {
+	// 应用信息
+	appInfo: {
+		name: "组件展示平台",
+		version: "专业版",
+		icon: Command,
+		url: "/",
+	} as AppInfo,
 	// 主导航 - 展示复杂页面组件
 	navMain: [
 		{
