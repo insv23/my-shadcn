@@ -66,11 +66,35 @@ export function NavUser({
 		name: string
 		email: string
 		avatar?: string // 现在是可选的
-	}
+	} | null
 }) {
 	const { isMobile } = useSidebar()
 	const [showLogoutDialog, setShowLogoutDialog] = useState(false)
 
+	// 未登录状态：显示匿名用户和登录提示
+	if (!user) {
+		return (
+			<SidebarMenu>
+				<SidebarMenuItem>
+					<SidebarMenuButton
+						size="lg"
+						asChild
+						className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+					>
+						<a href="/login">
+							<UserAvatar user={{ name: "", email: "" }} className="h-8 w-8 rounded-lg" />
+							<div className="flex flex-1 items-center text-left text-sm">
+								<span className="truncate font-medium">请登录</span>
+							</div>
+							<ChevronsUpDown className="ml-auto size-4" />
+						</a>
+					</SidebarMenuButton>
+				</SidebarMenuItem>
+			</SidebarMenu>
+		)
+	}
+
+	// 已登录状态：显示用户信息和下拉菜单
 	return (
 		<SidebarMenu>
 			<SidebarMenuItem>

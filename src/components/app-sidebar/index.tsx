@@ -13,6 +13,7 @@ import {
 	SidebarTrigger,
 	useSidebar,
 } from "@/components/ui/sidebar"
+import { useAuth } from "@/lib/auth"
 import { NavAuxiliary } from "./nav-auxiliary"
 import { NavPrimary } from "./nav-primary"
 import { NavQuickAccess } from "./nav-quick-access"
@@ -21,6 +22,7 @@ import { navigationData } from "./navigation-config"
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 	const { open, isMobile } = useSidebar()
+	const { user } = useAuth()
 
 	return (
 		<Sidebar variant="inset" {...props}>
@@ -53,7 +55,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 			</SidebarContent>
 
 			<SidebarFooter>
-				<NavUser user={navigationData.user} />
+				<NavUser user={user} />
 			</SidebarFooter>
 		</Sidebar>
 	)

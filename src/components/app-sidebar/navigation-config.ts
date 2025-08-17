@@ -171,11 +171,4 @@ export const navigationData = {
 	],
 
 	// 用户信息
-	user: {
-		name: "开发者",
-		email: "dev@example.com",
-		// avatar 字段现在是可选的
-		// avatar: "https://github.com/username.png",  // 可以提供真实的头像 URL
-		avatar: "https://i.pravatar.cc/150?img=3",
-	},
 }

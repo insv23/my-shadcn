@@ -55,7 +55,6 @@
 		}
 	},
 	"files": {
-		"ignoreUnknown": false,
-		"include": ["**/*.js", "**/*.jsx", "**/*.ts", "**/*.tsx", "**/*.json"]
+		"ignoreUnknown": false
 	}
 }
