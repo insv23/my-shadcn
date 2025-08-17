@@ -1,8 +1,9 @@
 import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"
-import { createBrowserRouter, RouterProvider } from "react-router-dom"
+import { RouterProvider, createBrowserRouter } from "react-router-dom"
 
 import App from "./App.tsx"
+import { AuthProvider } from "./lib/auth"
 import "./index.css"
 
 import { PlaceholderPage } from "./components/PlaceholderPage"
@@ -11,8 +12,20 @@ import { AnalyticsDashboard } from "./pages/AnalyticsDashboard"
 import { AvatarTest } from "./pages/AvatarTest"
 import { DataTable } from "./pages/DataTable"
 import { MonitoringDashboard } from "./pages/MonitoringDashboard"
+import LoginPage from "./pages/login"
+import RegisterPage from "./pages/register"
 
 const router = createBrowserRouter([
+	// 认证相关路由（不需要布局）
+	{
+		path: "/login",
+		element: <LoginPage />,
+	},
+	{
+		path: "/register",
+		element: <RegisterPage />,
+	},
+	// 主应用路由（需要布局）
 	{
 		path: "/",
 		element: <App />,
@@ -103,6 +116,8 @@ const root = createRoot(document.getElementById("root")!)
 
 root.render(
 	<StrictMode>
-		<RouterProvider router={router} />
+		<AuthProvider>
+			<RouterProvider router={router} />
+		</AuthProvider>
 	</StrictMode>,
 )

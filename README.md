@@ -227,3 +227,15 @@ export const navigationData = {
 基础组件: https://ui.shadcn.com/docs/components/sidebar
 参考 block: https://ui.shadcn.com/blocks/sidebar#sidebar-08
 
+## Auth
+
+### 安装依赖
+```bash
+npm install react-hook-form @hookform/resolvers zod consola @t3-oss/env-core
+```
+
+- 复制 src/components/auth 目录
+- 复制 src/lib 目录，同时调整实际的登录/注册端点的调用逻辑
+- 添加 .env 中 VITE_AUTH_API_URL=
+- 在 main.tsx 中添加 `import { AuthProvider } from "./lib/auth";` 
+- 在 src/pages/ 中添加 login.tsx 和 register.tsx，并在 React router 路由部分添加对应
