@@ -1,13 +1,13 @@
-import { Checkbox } from "@/components/ui/checkbox";
+import { Checkbox } from "@/components/ui/checkbox"
 
 export interface TermsCheckboxProps {
-	id: string;
-	name: string;
-	checked: boolean;
-	onCheckedChange: (checked: boolean) => void;
-	termsUrl?: string;
-	privacyUrl?: string;
-	className?: string;
+	id: string
+	name: string
+	checked: boolean
+	onCheckedChange: (checked: boolean) => void
+	termsUrl?: string
+	privacyUrl?: string
+	className?: string
 }
 
 export function TermsCheckbox({
@@ -25,29 +25,21 @@ export function TermsCheckbox({
 				id={id}
 				name={name}
 				checked={checked}
-				onCheckedChange={(checkedValue) =>
-					onCheckedChange(checkedValue === true)
-				}
+				onCheckedChange={(checkedValue) => onCheckedChange(checkedValue === true)}
 			/>
 			<label
 				htmlFor={id}
 				className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
 			>
 				I agree to the{" "}
-				<a
-					href={termsUrl}
-					className="underline underline-offset-4 hover:text-primary"
-				>
+				<a href={termsUrl} className="underline underline-offset-4 hover:text-primary">
 					Terms of Service
 				</a>{" "}
 				and{" "}
-				<a
-					href={privacyUrl}
-					className="underline underline-offset-4 hover:text-primary"
-				>
+				<a href={privacyUrl} className="underline underline-offset-4 hover:text-primary">
 					Privacy Policy
 				</a>
 			</label>
 		</div>
-	);
+	)
 }

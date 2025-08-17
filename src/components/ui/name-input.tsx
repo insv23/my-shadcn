@@ -1,19 +1,19 @@
-import { cn } from "@/lib/utils";
-import { Check } from "lucide-react";
-import * as React from "react";
+import { cn } from "@/lib/utils"
+import { Check } from "lucide-react"
+import * as React from "react"
 
 export interface NameInputProps {
-	id?: string;
-	name?: string;
-	value: string;
-	onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-	onValidationChange: (isValid: boolean) => void;
-	onFocus?: () => void;
-	focused?: boolean;
-	placeholder?: string;
-	autoComplete?: string;
-	required?: boolean;
-	className?: string;
+	id?: string
+	name?: string
+	value: string
+	onChange: (e: React.ChangeEvent<HTMLInputElement>) => void
+	onValidationChange: (isValid: boolean) => void
+	onFocus?: () => void
+	focused?: boolean
+	placeholder?: string
+	autoComplete?: string
+	required?: boolean
+	className?: string
 }
 
 export function NameInput({
@@ -29,26 +29,26 @@ export function NameInput({
 	required = false,
 	className,
 }: NameInputProps) {
-	const isValid = value.trim().length >= 2;
-	const errorId = `${id}-error`;
-	const hasError = focused && !isValid;
+	const isValid = value.trim().length >= 2
+	const errorId = `${id}-error`
+	const hasError = focused && !isValid
 
 	React.useEffect(() => {
-		onValidationChange(isValid);
-	}, [isValid, onValidationChange]);
+		onValidationChange(isValid)
+	}, [isValid, onValidationChange])
 
 	const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-		onChange(e);
-	};
+		onChange(e)
+	}
 
 	const handleFocus = () => {
-		onFocus?.();
-	};
+		onFocus?.()
+	}
 
 	const getValidationMessage = () => {
-		if (value.length === 0) return "Name is required";
-		return "Name must be at least 2 characters";
-	};
+		if (value.length === 0) return "Name is required"
+		return "Name must be at least 2 characters"
+	}
 
 	return (
 		<div className="space-y-2">
@@ -97,5 +97,5 @@ export function NameInput({
 				)}
 			</div>
 		</div>
-	);
+	)
 }

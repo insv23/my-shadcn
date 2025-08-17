@@ -1,26 +1,22 @@
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import {
-	Popover,
-	PopoverContent,
-	PopoverTrigger,
-} from "@/components/ui/popover";
-import { cn } from "@/lib/utils";
-import { Check, Eye, EyeOff, Info, X } from "lucide-react";
-import * as React from "react";
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { cn } from "@/lib/utils"
+import { Check, Eye, EyeOff, Info, X } from "lucide-react"
+import * as React from "react"
 
 export interface PasswordInputWithStrengthProps
 	extends React.InputHTMLAttributes<HTMLInputElement> {
-	showStrengthIndicator?: boolean;
-	onStrengthChange?: (score: number) => void;
-	onValidityChange?: (isValid: boolean) => void;
+	showStrengthIndicator?: boolean
+	onStrengthChange?: (score: number) => void
+	onValidityChange?: (isValid: boolean) => void
 }
 
 interface PasswordRequirement {
-	id: string;
-	label: string;
-	test: (password: string) => boolean;
-	required?: boolean;
+	id: string
+	label: string
+	test: (password: string) => boolean
+	required?: boolean
 }
 
 const passwordRequirements: PasswordRequirement[] = [
@@ -50,48 +46,42 @@ const passwordRequirements: PasswordRequirement[] = [
 		label: "One special character",
 		test: (password) => /[!@#$%^&*(),.?":{}|<>]/.test(password),
 	},
-];
+]
 
 const getPasswordStrength = (
 	password: string,
 ): {
-	score: number;
-	label: string;
-	color: string;
-	valid: boolean;
+	score: number
+	label: string
+	color: string
+	valid: boolean
 } => {
 	// Basic validation: check all required requirements
-	const requiredRequirements = passwordRequirements.filter(
-		(req) => req.required,
-	);
-	const isBasicValid = requiredRequirements.every((req) => req.test(password));
+	const requiredRequirements = passwordRequirements.filter((req) => req.required)
+	const isBasicValid = requiredRequirements.every((req) => req.test(password))
 
 	// Optional requirements for strength enhancement
-	const optionalRequirements = passwordRequirements.filter(
-		(req) => !req.required,
-	);
-	const optionalMet = optionalRequirements.filter((req) =>
-		req.test(password),
-	).length;
+	const optionalRequirements = passwordRequirements.filter((req) => !req.required)
+	const optionalMet = optionalRequirements.filter((req) => req.test(password)).length
 
 	// If basic requirement not met, password is invalid
 	if (!isBasicValid) {
-		return { score: 0, label: "Too Short", color: "bg-red-600", valid: false };
+		return { score: 0, label: "Too Short", color: "bg-red-600", valid: false }
 	}
 
 	// Password is valid once it meets basic requirement, score based on optional enhancements
 	if (optionalMet === 0) {
-		return { score: 1, label: "Basic", color: "bg-yellow-400", valid: true };
+		return { score: 1, label: "Basic", color: "bg-yellow-400", valid: true }
 	}
 	if (optionalMet === 1) {
-		return { score: 2, label: "Good", color: "bg-yellow-500", valid: true };
+		return { score: 2, label: "Good", color: "bg-yellow-500", valid: true }
 	}
 	if (optionalMet === 2) {
-		return { score: 3, label: "Strong", color: "bg-green-500", valid: true };
+		return { score: 3, label: "Strong", color: "bg-green-500", valid: true }
 	}
 	// 3 or 4 optional requirements met
-	return { score: 4, label: "Very Strong", color: "bg-green-600", valid: true };
-};
+	return { score: 4, label: "Very Strong", color: "bg-green-600", valid: true }
+}
 
 const PasswordInputWithStrength = React.forwardRef<
 	HTMLInputElement,
@@ -109,54 +99,54 @@ const PasswordInputWithStrength = React.forwardRef<
 		},
 		ref,
 	) => {
-		const [showPassword, setShowPassword] = React.useState(false);
-		const [password, setPassword] = React.useState("");
-		const [hasFocused, setHasFocused] = React.useState(false);
+		const [showPassword, setShowPassword] = React.useState(false)
+		const [password, setPassword] = React.useState("")
+		const [hasFocused, setHasFocused] = React.useState(false)
 
 		// Generate unique IDs for accessibility
-		const inputId = props.id || "password";
-		const strengthId = `${inputId}-strength`;
-		const errorId = `${inputId}-error`;
+		const inputId = props.id || "password"
+		const strengthId = `${inputId}-strength`
+		const errorId = `${inputId}-error`
 
 		React.useEffect(() => {
 			if (typeof value === "string") {
-				setPassword(value);
+				setPassword(value)
 			}
-		}, [value]);
+		}, [value])
 
 		const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-			const newValue = e.target.value;
-			setPassword(newValue);
-			onChange?.(e);
+			const newValue = e.target.value
+			setPassword(newValue)
+			onChange?.(e)
 
 			// Report strength score and validity
-			const strength = getPasswordStrength(newValue);
-			onStrengthChange?.(strength.score);
-			onValidityChange?.(strength.valid);
-		};
+			const strength = getPasswordStrength(newValue)
+			onStrengthChange?.(strength.score)
+			onValidityChange?.(strength.valid)
+		}
 
 		const handleFocus = () => {
-			setHasFocused(true);
-		};
+			setHasFocused(true)
+		}
 
-		const strength = getPasswordStrength(password);
+		const strength = getPasswordStrength(password)
 		const requirementsMet = passwordRequirements.map((req) => ({
 			...req,
 			met: req.test(password),
-		}));
+		}))
 
-		const hasError = hasFocused && !strength.valid;
-		const hasStrength = showStrengthIndicator && password;
+		const hasError = hasFocused && !strength.valid
+		const hasStrength = showStrengthIndicator && password
 
 		// Calculate border color based on focus state and validity
 		const getBorderColor = () => {
-			if (!hasFocused) return ""; // No border color until focused
+			if (!hasFocused) return "" // No border color until focused
 
 			if (strength.valid) {
-				return "border-green-500 focus-visible:ring-green-500";
+				return "border-green-500 focus-visible:ring-green-500"
 			}
-			return "border-red-500 focus-visible:ring-red-500";
-		};
+			return "border-red-500 focus-visible:ring-red-500"
+		}
 
 		return (
 			<div className="space-y-2">
@@ -196,10 +186,7 @@ const PasswordInputWithStrength = React.forwardRef<
 											Password Requirements
 										</div>
 										{requirementsMet.map((req) => (
-											<div
-												key={req.id}
-												className="flex items-center space-x-2 text-sm"
-											>
+											<div key={req.id} className="flex items-center space-x-2 text-sm">
 												{req.met ? (
 													<Check className="h-4 w-4 text-green-500 flex-shrink-0" />
 												) : (
@@ -240,29 +227,20 @@ const PasswordInputWithStrength = React.forwardRef<
 							) : (
 								<Eye className="h-4 w-4" aria-hidden="true" />
 							)}
-							<span className="sr-only">
-								{showPassword ? "Hide password" : "Show password"}
-							</span>
+							<span className="sr-only">{showPassword ? "Hide password" : "Show password"}</span>
 						</Button>
 					</div>
 				</div>
 
 				{/* Strength Indicator */}
 				{hasStrength && (
-					<output
-						id={strengthId}
-						className="h-6 flex items-center space-x-2"
-						aria-live="polite"
-					>
+					<output id={strengthId} className="h-6 flex items-center space-x-2" aria-live="polite">
 						<div
 							className="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden dark:bg-gray-700"
 							aria-hidden="true"
 						>
 							<div
-								className={cn(
-									"h-full transition-all duration-300 ease-in-out",
-									strength.color,
-								)}
+								className={cn("h-full transition-all duration-300 ease-in-out", strength.color)}
 								style={{ width: `${(strength.score / 4) * 100}%` }}
 							/>
 						</div>
@@ -291,10 +269,10 @@ const PasswordInputWithStrength = React.forwardRef<
 					)}
 				</div>
 			</div>
-		);
+		)
 	},
-);
+)
 
-PasswordInputWithStrength.displayName = "PasswordInputWithStrength";
+PasswordInputWithStrength.displayName = "PasswordInputWithStrength"
 
-export { PasswordInputWithStrength };
+export { PasswordInputWithStrength }

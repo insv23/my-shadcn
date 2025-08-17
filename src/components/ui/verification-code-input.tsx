@@ -1,19 +1,19 @@
-import { InputOTPGroup } from "@/components/ui/input-otp";
-import { cn } from "@/lib/utils";
-import { OTPInput, OTPInputContext, REGEXP_ONLY_DIGITS } from "input-otp";
-import * as React from "react";
+import { InputOTPGroup } from "@/components/ui/input-otp"
+import { cn } from "@/lib/utils"
+import { OTPInput, OTPInputContext, REGEXP_ONLY_DIGITS } from "input-otp"
+import * as React from "react"
 
 export interface VerificationCodeInputProps {
-	id?: string;
-	maxLength?: 4 | 6;
-	showValidation?: boolean;
-	onValidationChange?: (isValid: boolean, code: string) => void;
-	className?: string;
-	containerClassName?: string;
+	id?: string
+	maxLength?: 4 | 6
+	showValidation?: boolean
+	onValidationChange?: (isValid: boolean, code: string) => void
+	className?: string
+	containerClassName?: string
 }
 
 export interface VerificationCodeInputRef {
-	focus: () => void;
+	focus: () => void
 }
 
 // Custom OTP Slot with validation state support
@@ -24,19 +24,19 @@ function CustomInputOTPSlot({
 	hasFocused = false,
 	...props
 }: React.ComponentProps<"div"> & {
-	index: number;
-	isValid?: boolean;
-	hasFocused?: boolean;
+	index: number
+	isValid?: boolean
+	hasFocused?: boolean
 }) {
-	const inputOTPContext = React.useContext(OTPInputContext);
-	const { char, hasFakeCaret, isActive } = inputOTPContext?.slots[index] ?? {};
+	const inputOTPContext = React.useContext(OTPInputContext)
+	const { char, hasFakeCaret, isActive } = inputOTPContext?.slots[index] ?? {}
 
 	const getSlotBorderColor = () => {
-		if (!hasFocused) return "";
-		if (isValid && char) return "border-green-500";
-		if (hasFocused) return "border-red-500";
-		return "";
-	};
+		if (!hasFocused) return ""
+		if (isValid && char) return "border-green-500"
+		if (hasFocused) return "border-red-500"
+		return ""
+	}
 
 	return (
 		<div
@@ -56,7 +56,7 @@ function CustomInputOTPSlot({
 				</div>
 			)}
 		</div>
-	);
+	)
 }
 
 const VerificationCodeInput = React.forwardRef<
@@ -74,16 +74,16 @@ const VerificationCodeInput = React.forwardRef<
 		},
 		ref,
 	) => {
-		const [code, setCode] = React.useState("");
-		const [validationState, setValidationState] = React.useState<
-			"idle" | "valid" | "invalid"
-		>("idle");
-		const [hasFocused, setHasFocused] = React.useState(false);
-		const otpInputRef = React.useRef<HTMLDivElement>(null);
+		const [code, setCode] = React.useState("")
+		const [validationState, setValidationState] = React.useState<"idle" | "valid" | "invalid">(
+			"idle",
+		)
+		const [hasFocused, setHasFocused] = React.useState(false)
+		const otpInputRef = React.useRef<HTMLDivElement>(null)
 
 		// Generate unique IDs for accessibility
-		const inputId = props.id || "verification-code";
-		const errorId = `${inputId}-error`;
+		const inputId = props.id || "verification-code"
+		const errorId = `${inputId}-error`
 
 		// Expose focus method to parent components
 		React.useImperativeHandle(
@@ -92,59 +92,59 @@ const VerificationCodeInput = React.forwardRef<
 				focus: () => {
 					if (otpInputRef.current) {
 						// Find the first input element inside the OTP container and focus it
-						const firstInput = otpInputRef.current.querySelector("input");
+						const firstInput = otpInputRef.current.querySelector("input")
 						if (firstInput) {
-							firstInput.focus();
+							firstInput.focus()
 						}
 					}
 				},
 			}),
 			[],
-		);
+		)
 
 		const validateCode = React.useCallback(
 			(codeValue: string) => {
 				if (!codeValue) {
-					setValidationState("invalid"); // Empty is now invalid
-					onValidationChange?.(false, codeValue);
-					return;
+					setValidationState("invalid") // Empty is now invalid
+					onValidationChange?.(false, codeValue)
+					return
 				}
 
 				if (codeValue.length === maxLength) {
-					setValidationState("valid");
-					onValidationChange?.(true, codeValue);
+					setValidationState("valid")
+					onValidationChange?.(true, codeValue)
 				} else {
-					setValidationState("invalid");
-					onValidationChange?.(false, codeValue);
+					setValidationState("invalid")
+					onValidationChange?.(false, codeValue)
 				}
 			},
 			[maxLength, onValidationChange],
-		);
+		)
 
 		const handleChange = (value: string) => {
-			setCode(value);
+			setCode(value)
 
 			// Real-time validation after focus
 			if (hasFocused) {
-				validateCode(value);
+				validateCode(value)
 			}
-		};
+		}
 
 		const handleFocus = () => {
-			setHasFocused(true);
+			setHasFocused(true)
 			// Validate immediately on focus
-			validateCode(code);
-		};
+			validateCode(code)
+		}
 
 		const getValidationMessage = () => {
 			if (validationState === "invalid") {
-				if (code.length === 0) return "Verification code is required";
-				return `Please enter all ${maxLength} digits`;
+				if (code.length === 0) return "Verification code is required"
+				return `Please enter all ${maxLength} digits`
 			}
-			return "";
-		};
+			return ""
+		}
 
-		const hasError = hasFocused && validationState === "invalid";
+		const hasError = hasFocused && validationState === "invalid"
 
 		return (
 			<div className="space-y-2" ref={otpInputRef}>
@@ -249,10 +249,10 @@ const VerificationCodeInput = React.forwardRef<
 					)}
 				</div>
 			</div>
-		);
+		)
 	},
-);
+)
 
-VerificationCodeInput.displayName = "VerificationCodeInput";
+VerificationCodeInput.displayName = "VerificationCodeInput"
 
-export { VerificationCodeInput };
+export { VerificationCodeInput }

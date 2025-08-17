@@ -1,104 +1,93 @@
-import { Input } from "@/components/ui/input";
-import { cn } from "@/lib/utils";
-import { Check } from "lucide-react";
-import * as React from "react";
+import { Input } from "@/components/ui/input"
+import { cn } from "@/lib/utils"
+import { Check } from "lucide-react"
+import * as React from "react"
 
-export interface EmailInputProps
-	extends React.InputHTMLAttributes<HTMLInputElement> {
-	showValidation?: boolean;
-	onValidationChange?: (isValid: boolean) => void;
+export interface EmailInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
+	showValidation?: boolean
+	onValidationChange?: (isValid: boolean) => void
 }
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 const EmailInput = React.forwardRef<HTMLInputElement, EmailInputProps>(
-	(
-		{
-			className,
-			showValidation = true,
-			onValidationChange,
-			value,
-			onChange,
-			...props
-		},
-		ref,
-	) => {
-		const [email, setEmail] = React.useState("");
-		const [validationState, setValidationState] = React.useState<
-			"idle" | "valid" | "invalid"
-		>("idle");
-		const [hasFocused, setHasFocused] = React.useState(false);
+	({ className, showValidation = true, onValidationChange, value, onChange, ...props }, ref) => {
+		const [email, setEmail] = React.useState("")
+		const [validationState, setValidationState] = React.useState<"idle" | "valid" | "invalid">(
+			"idle",
+		)
+		const [hasFocused, setHasFocused] = React.useState(false)
 
 		// Generate unique IDs for accessibility
-		const inputId = props.id || "email";
-		const errorId = `${inputId}-error`;
+		const inputId = props.id || "email"
+		const errorId = `${inputId}-error`
 
 		React.useEffect(() => {
 			if (typeof value === "string") {
-				setEmail(value);
+				setEmail(value)
 			}
-		}, [value]);
+		}, [value])
 
 		const validateEmail = React.useCallback(
 			(emailValue: string) => {
 				if (!emailValue) {
-					setValidationState("invalid"); // Empty is now invalid
-					onValidationChange?.(false);
-					return;
+					setValidationState("invalid") // Empty is now invalid
+					onValidationChange?.(false)
+					return
 				}
 
 				if (EMAIL_REGEX.test(emailValue)) {
-					setValidationState("valid");
-					onValidationChange?.(true);
+					setValidationState("valid")
+					onValidationChange?.(true)
 				} else {
-					setValidationState("invalid");
-					onValidationChange?.(false);
+					setValidationState("invalid")
+					onValidationChange?.(false)
 				}
 			},
 			[onValidationChange],
-		);
+		)
 
 		const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-			const newValue = e.target.value;
-			setEmail(newValue);
-			onChange?.(e);
+			const newValue = e.target.value
+			setEmail(newValue)
+			onChange?.(e)
 
 			// Real-time validation after focus
 			if (hasFocused) {
-				validateEmail(newValue);
+				validateEmail(newValue)
 			}
-		};
+		}
 
 		const handleFocus = () => {
-			setHasFocused(true);
+			setHasFocused(true)
 			// Validate immediately on focus
-			validateEmail(email);
-		};
+			validateEmail(email)
+		}
 
 		const getStatusIcon = () => {
 			if (hasFocused && validationState === "valid") {
-				return <Check className="h-4 w-4 text-green-500" />;
+				return <Check className="h-4 w-4 text-green-500" />
 			}
-			return null;
-		};
+			return null
+		}
 
 		const getStatusColor = () => {
-			if (!hasFocused) return ""; // No border color until focused
+			if (!hasFocused) return "" // No border color until focused
 
 			if (validationState === "valid") {
-				return "border-green-500 focus-visible:ring-green-500";
+				return "border-green-500 focus-visible:ring-green-500"
 			}
 			if (validationState === "invalid") {
-				return "border-red-500 focus-visible:ring-red-500";
+				return "border-red-500 focus-visible:ring-red-500"
 			}
-			return "";
-		};
+			return ""
+		}
 
 		const shouldShowError = () => {
-			return showValidation && hasFocused && validationState === "invalid";
-		};
+			return showValidation && hasFocused && validationState === "invalid"
+		}
 
-		const hasError = shouldShowError();
+		const hasError = shouldShowError()
 
 		return (
 			<div className="space-y-2">
@@ -132,17 +121,15 @@ const EmailInput = React.forwardRef<HTMLInputElement, EmailInputProps>(
 							role="alert"
 							aria-live="polite"
 						>
-							{email.length === 0
-								? "Email is required"
-								: "Please enter a valid email address"}
+							{email.length === 0 ? "Email is required" : "Please enter a valid email address"}
 						</span>
 					)}
 				</div>
 			</div>
-		);
+		)
 	},
-);
+)
 
-EmailInput.displayName = "EmailInput";
+EmailInput.displayName = "EmailInput"
 
-export { EmailInput };
+export { EmailInput }

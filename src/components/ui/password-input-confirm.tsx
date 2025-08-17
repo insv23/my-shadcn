@@ -1,117 +1,105 @@
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { cn } from "@/lib/utils";
-import { Check, Eye, EyeOff, X } from "lucide-react";
-import * as React from "react";
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { cn } from "@/lib/utils"
+import { Check, Eye, EyeOff, X } from "lucide-react"
+import * as React from "react"
 
-export interface PasswordInputConfirmProps
-	extends React.InputHTMLAttributes<HTMLInputElement> {
-	password: string;
-	showValidation?: boolean;
-	onValidationChange?: (isValid: boolean) => void;
+export interface PasswordInputConfirmProps extends React.InputHTMLAttributes<HTMLInputElement> {
+	password: string
+	showValidation?: boolean
+	onValidationChange?: (isValid: boolean) => void
 }
 
-const PasswordInputConfirm = React.forwardRef<
-	HTMLInputElement,
-	PasswordInputConfirmProps
->(
+const PasswordInputConfirm = React.forwardRef<HTMLInputElement, PasswordInputConfirmProps>(
 	(
-		{
-			className,
-			password,
-			showValidation = true,
-			onValidationChange,
-			value,
-			onChange,
-			...props
-		},
+		{ className, password, showValidation = true, onValidationChange, value, onChange, ...props },
 		ref,
 	) => {
-		const [showPassword, setShowPassword] = React.useState(false);
-		const [confirmPassword, setConfirmPassword] = React.useState("");
-		const [validationState, setValidationState] = React.useState<
-			"idle" | "valid" | "invalid"
-		>("idle");
-		const [hasFocused, setHasFocused] = React.useState(false);
+		const [showPassword, setShowPassword] = React.useState(false)
+		const [confirmPassword, setConfirmPassword] = React.useState("")
+		const [validationState, setValidationState] = React.useState<"idle" | "valid" | "invalid">(
+			"idle",
+		)
+		const [hasFocused, setHasFocused] = React.useState(false)
 
 		// Generate unique IDs for accessibility
-		const inputId = props.id || "confirm-password";
-		const errorId = `${inputId}-error`;
-		const statusId = `${inputId}-status`;
+		const inputId = props.id || "confirm-password"
+		const errorId = `${inputId}-error`
+		const statusId = `${inputId}-status`
 
 		React.useEffect(() => {
 			if (typeof value === "string") {
-				setConfirmPassword(value);
+				setConfirmPassword(value)
 			}
-		}, [value]);
+		}, [value])
 
 		const validatePasswords = React.useCallback(
 			(confirmValue: string) => {
 				if (!confirmValue) {
-					setValidationState("invalid"); // Empty is now invalid
-					onValidationChange?.(false);
-					return;
+					setValidationState("invalid") // Empty is now invalid
+					onValidationChange?.(false)
+					return
 				}
 
 				if (confirmValue === password) {
-					setValidationState("valid");
-					onValidationChange?.(true);
+					setValidationState("valid")
+					onValidationChange?.(true)
 				} else {
-					setValidationState("invalid");
-					onValidationChange?.(false);
+					setValidationState("invalid")
+					onValidationChange?.(false)
 				}
 			},
 			[password, onValidationChange],
-		);
+		)
 
 		const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-			const newValue = e.target.value;
-			setConfirmPassword(newValue);
-			onChange?.(e);
+			const newValue = e.target.value
+			setConfirmPassword(newValue)
+			onChange?.(e)
 
 			// Real-time validation after focus
 			if (hasFocused) {
-				validatePasswords(newValue);
+				validatePasswords(newValue)
 			}
-		};
+		}
 
 		const handleFocus = () => {
-			setHasFocused(true);
+			setHasFocused(true)
 			// Validate immediately on focus
-			validatePasswords(confirmPassword);
-		};
+			validatePasswords(confirmPassword)
+		}
 
 		// Re-validate when password changes
 		React.useEffect(() => {
 			if (hasFocused && confirmPassword) {
-				validatePasswords(confirmPassword);
+				validatePasswords(confirmPassword)
 			}
-		}, [hasFocused, confirmPassword, validatePasswords]);
+		}, [hasFocused, confirmPassword, validatePasswords])
 
 		const getStatusIcon = () => {
 			if (hasFocused && validationState === "valid") {
-				return <Check className="h-4 w-4 text-green-500" />;
+				return <Check className="h-4 w-4 text-green-500" />
 			}
 			if (hasFocused && validationState === "invalid") {
-				return <X className="h-4 w-4 text-red-500" />;
+				return <X className="h-4 w-4 text-red-500" />
 			}
-			return null;
-		};
+			return null
+		}
 
 		const getStatusColor = () => {
-			if (!hasFocused) return ""; // No border color until focused
+			if (!hasFocused) return "" // No border color until focused
 
 			if (validationState === "valid") {
-				return "border-green-500 focus-visible:ring-green-500";
+				return "border-green-500 focus-visible:ring-green-500"
 			}
 			if (validationState === "invalid") {
-				return "border-red-500 focus-visible:ring-red-500";
+				return "border-red-500 focus-visible:ring-red-500"
 			}
-			return "";
-		};
+			return ""
+		}
 
-		const hasMessage = hasFocused && validationState !== "idle";
-		const hasError = hasMessage && validationState === "invalid";
+		const hasMessage = hasFocused && validationState !== "idle"
+		const hasError = hasMessage && validationState === "invalid"
 
 		return (
 			<div className="space-y-2">
@@ -125,10 +113,7 @@ const PasswordInputConfirm = React.forwardRef<
 						onFocus={handleFocus}
 						aria-invalid={hasError}
 						aria-describedby={
-							[
-								hasError ? errorId : null,
-								hasMessage && !hasError ? statusId : null,
-							]
+							[hasError ? errorId : null, hasMessage && !hasError ? statusId : null]
 								.filter(Boolean)
 								.join(" ") || undefined
 						}
@@ -152,9 +137,7 @@ const PasswordInputConfirm = React.forwardRef<
 							) : (
 								<Eye className="h-4 w-4" aria-hidden="true" />
 							)}
-							<span className="sr-only">
-								{showPassword ? "Hide password" : "Show password"}
-							</span>
+							<span className="sr-only">{showPassword ? "Hide password" : "Show password"}</span>
 						</Button>
 					</div>
 				</div>
@@ -182,10 +165,10 @@ const PasswordInputConfirm = React.forwardRef<
 					)}
 				</div>
 			</div>
-		);
+		)
 	},
-);
+)
 
-PasswordInputConfirm.displayName = "PasswordInputConfirm";
+PasswordInputConfirm.displayName = "PasswordInputConfirm"
 
-export { PasswordInputConfirm };
+export { PasswordInputConfirm }

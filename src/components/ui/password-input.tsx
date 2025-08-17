@@ -1,15 +1,14 @@
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { cn } from "@/lib/utils";
-import { Eye, EyeOff } from "lucide-react";
-import * as React from "react";
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { cn } from "@/lib/utils"
+import { Eye, EyeOff } from "lucide-react"
+import * as React from "react"
 
-export interface PasswordInputProps
-	extends React.InputHTMLAttributes<HTMLInputElement> {}
+export interface PasswordInputProps extends React.InputHTMLAttributes<HTMLInputElement> {}
 
 const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputProps>(
 	({ className, ...props }, ref) => {
-		const [showPassword, setShowPassword] = React.useState(false);
+		const [showPassword, setShowPassword] = React.useState(false)
 
 		return (
 			<div className="relative">
@@ -31,14 +30,12 @@ const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputProps>(
 					) : (
 						<Eye className="h-4 w-4" aria-hidden="true" />
 					)}
-					<span className="sr-only">
-						{showPassword ? "Hide password" : "Show password"}
-					</span>
+					<span className="sr-only">{showPassword ? "Hide password" : "Show password"}</span>
 				</Button>
 			</div>
-		);
+		)
 	},
-);
-PasswordInput.displayName = "PasswordInput";
+)
+PasswordInput.displayName = "PasswordInput"
 
-export { PasswordInput };
+export { PasswordInput }
