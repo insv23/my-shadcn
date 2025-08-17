@@ -1,7 +1,9 @@
 "use client"
 
 import { BadgeCheck, Bell, ChevronsUpDown, CreditCard, LogOut, Sparkles, User } from "lucide-react"
+import { useState } from "react"
 
+import { LogoutConfirmDialog } from "@/components/auth/logout-confirm-dialog"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
 	DropdownMenu,
@@ -67,6 +69,7 @@ export function NavUser({
 	}
 }) {
 	const { isMobile } = useSidebar()
+	const [showLogoutDialog, setShowLogoutDialog] = useState(false)
 
 	return (
 		<SidebarMenu>
@@ -122,12 +125,19 @@ export function NavUser({
 							</DropdownMenuItem>
 						</DropdownMenuGroup>
 						<DropdownMenuSeparator />
-						<DropdownMenuItem>
+						<DropdownMenuItem
+							onSelect={(e) => {
+								e.preventDefault()
+								setShowLogoutDialog(true)
+							}}
+						>
 							<LogOut />
 							退出登录
 						</DropdownMenuItem>
 					</DropdownMenuContent>
 				</DropdownMenu>
+
+				<LogoutConfirmDialog open={showLogoutDialog} onOpenChange={setShowLogoutDialog} />
 			</SidebarMenuItem>
 		</SidebarMenu>
 	)
