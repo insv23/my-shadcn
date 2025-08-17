@@ -1,0 +1,60 @@
+"use client"
+
+import { Command } from "lucide-react"
+import type * as React from "react"
+import {
+	Sidebar,
+	SidebarContent,
+	SidebarFooter,
+	SidebarHeader,
+	SidebarMenu,
+	SidebarMenuButton,
+	SidebarMenuItem,
+	SidebarTrigger,
+	useSidebar,
+} from "@/components/ui/sidebar"
+import { NavAuxiliary } from "./nav-auxiliary"
+import { NavPrimary } from "./nav-primary"
+import { NavQuickAccess } from "./nav-quick-access"
+import { NavUser } from "./nav-user"
+import { navigationData } from "./navigation-config"
+
+export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+	const { open, isMobile } = useSidebar()
+
+	return (
+		<Sidebar variant="inset" {...props}>
+			<SidebarHeader>
+				<div className="flex items-center justify-between">
+					<SidebarMenu className="flex-1">
+						<SidebarMenuItem>
+							<SidebarMenuButton size="lg" asChild>
+								<a href="/">
+									<div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
+										<Command className="size-4" />
+									</div>
+									<div className="grid flex-1 text-left text-sm leading-tight">
+										<span className="truncate font-medium">组件展示平台</span>
+										<span className="truncate text-xs">专业版</span>
+									</div>
+								</a>
+							</SidebarMenuButton>
+						</SidebarMenuItem>
+					</SidebarMenu>
+					{/* 侧边栏内触发器(用于收起) - 仅在桌面端展开时显示, 因为移动端是 sheet, 点击旁边区域就能收起 */}
+					{!isMobile && open && <SidebarTrigger className="mr-2" />}
+				</div>
+			</SidebarHeader>
+
+			<SidebarContent>
+				<NavPrimary items={navigationData.navMain} />
+				<NavQuickAccess items={navigationData.quickAccess} />
+				<NavAuxiliary items={navigationData.auxiliary} className="mt-auto" />
+			</SidebarContent>
+
+			<SidebarFooter>
+				<NavUser user={navigationData.user} />
+			</SidebarFooter>
+		</Sidebar>
+	)
+}

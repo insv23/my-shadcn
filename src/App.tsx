@@ -1,35 +1,37 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { Outlet } from "react-router-dom"
+import { AppSidebar } from "@/components/app-sidebar"
+import { SidebarInset, SidebarProvider, SidebarTrigger, useSidebar } from "@/components/ui/sidebar"
+
+function MainContent() {
+	const { open, isMobile } = useSidebar()
+	// 主内容区触发器显示条件：移动端始终显示，或桌面端收起时显示
+	const showTrigger = !(!isMobile && open)
+
+	return (
+		<SidebarInset>
+			<header className="flex h-14 items-center gap-2 border-b px-4">
+				{showTrigger && (
+					<SidebarTrigger className="size-9 rounded-lg hover:bg-accent hover:text-accent-foreground transition-colors" />
+				)}
+				<div className="flex-1">
+					<h1 className="text-lg font-semibold">组件展示平台</h1>
+				</div>
+			</header>
+			<main className="flex-1 p-6">
+				{/* 路由出口 */}
+				<Outlet />
+			</main>
+		</SidebarInset>
+	)
+}
 
 function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+	return (
+		<SidebarProvider>
+			<AppSidebar />
+			<MainContent />
+		</SidebarProvider>
+	)
 }
 
 export default App
