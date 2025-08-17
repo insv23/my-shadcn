@@ -239,3 +239,7 @@ npm install react-hook-form @hookform/resolvers zod consola @t3-oss/env-core
 - 添加 .env 中 VITE_AUTH_API_URL=
 - 在 main.tsx 中添加 `import { AuthProvider } from "./lib/auth";` 
 - 在 src/pages/ 中添加 login.tsx 和 register.tsx，并在 React router 路由部分添加对应
+
+# TODO
+
+- [ ] [https://ui.shadcn.com/blocks/login ](https://ui.shadcn.com/blocks/login)中代码示例能切换桌面/平板/手机 是怎么做的
